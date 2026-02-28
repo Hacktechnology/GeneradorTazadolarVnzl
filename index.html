@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HT Generator Pro - Hacktechnology</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --neon-blue: #00d2ff;
+            --neon-green: #39ff14;
+            --text: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            border: 1px solid #30363d;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: #000;
+            border: 2px solid var(--neon-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            color: var(--neon-blue);
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin: 10px 0;
+            color: var(--text);
+        }
+        .highlight {
+            color: var(--neon-green);
+            font-style: italic;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: var(--neon-blue);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #090c10;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            outline: none;
+        }
+        input:focus { border-color: var(--neon-blue); }
+        
+        .btn-gen {
+            width: 100%;
+            padding: 16px;
+            background: var(--neon-green);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn-gen:active { transform: scale(0.97); }
+
+        .result-area {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(0, 210, 255, 0.05);
+            border: 1px dashed var(--neon-blue);
+            border-radius: 12px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .key-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            color: var(--neon-blue);
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-circle">HT</div>
+    <h2>Generador de <span class="highlight">Llave</span></h2>
+    <p class="subtitle">Calculadora de Bolsillo</p>
+
+    <input type="text" id="clientId" placeholder="ID del cliente (Ej: HT-101)">
+    
+    <button class="btn-gen" onclick="generateKey()">Generar Licencia Pro</button>
+
+    <div id="resultBox" class="result-area">
+        <small style="color: #8b949e;">LLAVE DE ACCESO:</small>
+        <span class="key-text" id="finalKey"></span>
+        <button onclick="copyKey()" style="background:none; border:none; color:var(--neon-green); cursor:pointer; font-weight:bold;">📋 COPIAR LLAVE</button>
+    </div>
+</div>
+
+<script>
+    function generateKey() {
+        const id = document.getElementById('clientId').value.trim().toUpperCase();
+        if (!id) {
+            alert("Por favor, ingresa un ID de cliente");
+            return;
+        }
+
+        // Usamos tu Master Key grh869 para la lógica de generación
+        const master = "grh869";
+        
+        // Creamos un hash simple basado en el ID y la Master Key
+        const raw = id + master;
+        const encoded = btoa(raw).substring(0, 10).toUpperCase();
+        
+        document.getElementById('finalKey').innerText = `HT-${encoded}`;
+        document.getElementById('resultBox').style.display = 'block';
+    }
+
+    function copyKey() {
+        const key = document.getElementById('finalKey').innerText;
+        navigator.clipboard.writeText(key);
+        alert("¡Llave copiada para el cliente!");
+    }
+</script>
+
+</body>
+</html>
